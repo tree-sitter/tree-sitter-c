@@ -151,6 +151,163 @@ enum e4: int {
               (character))))))))
 
 ================================================================================
+Enum declarations with nested preprocessor conditionals
+================================================================================
+
+enum e1 {
+  A,
+#ifdef X
+#if Y
+  B,
+#endif
+#endif
+  C,
+};
+
+enum e2 {
+#ifdef X
+  A,
+#else
+#ifdef Y
+  B,
+#endif
+#endif
+  C,
+};
+
+enum e3 {
+#if A
+  X,
+#elif B
+#ifndef C
+  Y,
+#else
+  Z,
+#endif
+#endif
+  W
+};
+
+enum e4 {
+#ifdef A
+#if B
+#ifndef C
+  X,
+#endif
+#endif
+#endif
+  Y,
+};
+
+enum e5 {
+  A,
+#ifdef X
+#ifdef Y
+  B,
+  C
+#endif
+#endif
+};
+
+enum e6 {
+#ifdef X
+  A,
+#pragma GCC diagnostic ignored "-Wunused"
+  B,
+#endif
+  C,
+};
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (enum_specifier
+    name: (type_identifier)
+    body: (enumerator_list
+      (enumerator
+        name: (identifier))
+      (preproc_ifdef
+        name: (identifier)
+        (preproc_if
+          condition: (identifier)
+          (enumerator
+            name: (identifier))))
+      (enumerator
+        name: (identifier))))
+  (enum_specifier
+    name: (type_identifier)
+    body: (enumerator_list
+      (preproc_ifdef
+        name: (identifier)
+        (enumerator
+          name: (identifier))
+        alternative: (preproc_else
+          (preproc_ifdef
+            name: (identifier)
+            (enumerator
+              name: (identifier)))))
+      (enumerator
+        name: (identifier))))
+  (enum_specifier
+    name: (type_identifier)
+    body: (enumerator_list
+      (preproc_if
+        condition: (identifier)
+        (enumerator
+          name: (identifier))
+        alternative: (preproc_elif
+          condition: (identifier)
+          (preproc_ifdef
+            name: (identifier)
+            (enumerator
+              name: (identifier))
+            alternative: (preproc_else
+              (enumerator
+                name: (identifier))))))
+      (enumerator
+        name: (identifier))))
+  (enum_specifier
+    name: (type_identifier)
+    body: (enumerator_list
+      (preproc_ifdef
+        name: (identifier)
+        (preproc_if
+          condition: (identifier)
+          (preproc_ifdef
+            name: (identifier)
+            (enumerator
+              name: (identifier)))))
+      (enumerator
+        name: (identifier))))
+  (enum_specifier
+    name: (type_identifier)
+    body: (enumerator_list
+      (enumerator
+        name: (identifier))
+      (preproc_ifdef
+        name: (identifier)
+        (preproc_ifdef
+          name: (identifier)
+          (enumerator
+            name: (identifier))
+          (enumerator
+            name: (identifier))))))
+  (enum_specifier
+    name: (type_identifier)
+    body: (enumerator_list
+      (preproc_ifdef
+        name: (identifier)
+        (enumerator
+          name: (identifier))
+        (preproc_call
+          directive: (preproc_directive)
+          argument: (preproc_arg))
+        (enumerator
+          name: (identifier)))
+      (enumerator
+        name: (identifier)))))
+
+================================================================================
 Struct declarations containing preprocessor directives
 ================================================================================
 
