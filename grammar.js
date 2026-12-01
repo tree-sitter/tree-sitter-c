@@ -563,6 +563,7 @@ module.exports = grammar({
       '__inline__',
       '__forceinline',
       'thread_local',
+      '_Thread_local',
       '__thread',
     ),
 

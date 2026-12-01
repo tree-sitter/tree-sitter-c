@@ -720,6 +720,8 @@ restrict int y = 6;
 volatile int z = 7;
 constexpr int a = 8;
 __thread int c = 9;
+_Thread_local int tl = 10;
+static _Thread_local int tls;
 alignas(16) int i;
 _Alignas(int) int j;
 noreturn void b() {}
@@ -761,6 +763,17 @@ noreturn void b() {}
     (init_declarator
       (identifier)
       (number_literal)))
+  (declaration
+    (storage_class_specifier)
+    (primitive_type)
+    (init_declarator
+      (identifier)
+      (number_literal)))
+  (declaration
+    (storage_class_specifier)
+    (storage_class_specifier)
+    (primitive_type)
+    (identifier))
   (declaration
     (type_qualifier
       (alignas_qualifier

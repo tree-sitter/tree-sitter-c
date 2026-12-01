@@ -4633,6 +4633,10 @@
         },
         {
           "type": "STRING",
+          "value": "_Thread_local"
+        },
+        {
+          "type": "STRING",
           "value": "__thread"
         }
       ]
