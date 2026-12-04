@@ -53,6 +53,8 @@ module.exports = grammar({
     [$._top_level_item, $._top_level_statement],
     [$.type_specifier, $._top_level_expression_statement],
     [$.type_qualifier, $.extension_expression],
+    [$.preproc_ifdef_in_enumerator_list, $.preproc_ifdef_in_enumerator_list_no_comma],
+    [$.preproc_else_in_enumerator_list, $.preproc_else_in_enumerator_list_no_comma],
   ],
 
   extras: $ => [
@@ -159,8 +161,21 @@ module.exports = grammar({
 
     ...preprocIf('', $ => $._block_item),
     ...preprocIf('_in_field_declaration_list', $ => $._field_declaration_list_item),
-    ...preprocIf('_in_enumerator_list', $ => seq($.enumerator, ',')),
-    ...preprocIf('_in_enumerator_list_no_comma', $ => $.enumerator, -1),
+    ...preprocIf('_in_enumerator_list', $ => choice(
+      seq($.enumerator, ','),
+      $.preproc_call,
+      alias($.preproc_if_in_enumerator_list, $.preproc_if),
+      alias($.preproc_ifdef_in_enumerator_list, $.preproc_ifdef),
+    )),
+    ...preprocIf('_in_enumerator_list_no_comma', $ => choice(
+      $.enumerator,
+      seq($.enumerator, ','),
+      $.preproc_call,
+      alias($.preproc_if_in_enumerator_list, $.preproc_if),
+      alias($.preproc_ifdef_in_enumerator_list, $.preproc_ifdef),
+      alias($.preproc_if_in_enumerator_list_no_comma, $.preproc_if),
+      alias($.preproc_ifdef_in_enumerator_list_no_comma, $.preproc_ifdef),
+    ), -1),
 
     preproc_arg: _ => token(prec(-1, /\S([^/\n]|\/[^*]|\\\r?\n)*/)),
     preproc_directive: _ => /#[ \t]*[a-zA-Z0-9]\w*/,
