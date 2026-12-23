@@ -32,7 +32,7 @@ const PREC = {
   SUBSCRIPT: 17,
 };
 
-module.exports = grammar({
+const cGrammar = grammar({
   name: 'c',
 
   conflicts: $ => [
@@ -1467,8 +1467,11 @@ function commaSep1(rule) {
   return seq(rule, repeat(seq(',', rule)));
 }
 
-module.exports.PREC = PREC;
-module.exports.preprocIf = preprocIf;
-module.exports.preprocessor = preprocessor;
-module.exports.commaSep = commaSep;
-module.exports.commaSep1 = commaSep1;
+export default Object.assign(cGrammar, {
+  PREC,
+  preprocIf,
+  preprocessor,
+  commaSep,
+  commaSep1,
+});
+export {PREC, preprocIf, preprocessor, commaSep, commaSep1};
