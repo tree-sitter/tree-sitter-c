@@ -1262,7 +1262,6 @@ const cGrammar = grammar({
       const decimalDigits = seq(repeat1(decimal), repeat(seq(separator, repeat1(decimal))));
       return token(seq(
         optional(/[-\+]/),
-        optional(choice(/0[xX]/, /0[bB]/)),
         choice(
           seq(
             choice(
@@ -1272,7 +1271,7 @@ const cGrammar = grammar({
             ),
             optional(seq('.', optional(hexDigits))),
           ),
-          seq('.', decimalDigits),
+          seq(optional(/0[xX]/), '.', decimalDigits),
         ),
         optional(seq(
           /[eEpP]/,
