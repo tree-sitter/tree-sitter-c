@@ -878,7 +878,7 @@ const cGrammar = grammar({
     do_statement: $ => seq(
       'do',
       field('body', $.statement),
-      'while',
+      choice('while', $.identifier),
       field('condition', $.parenthesized_expression),
       ';',
     ),
