@@ -533,3 +533,51 @@ void f() {
           (compound_statement))
         (parenthesized_expression
           (true))))))
+
+================================================================================
+Macro in place of the while keyword in a do statement
+================================================================================
+
+void visit(void) {
+  do {
+    step(it);
+  } advance_while(head, it);
+}
+
+int after(void) {
+  return 1;
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type))))
+    (compound_statement
+      (do_statement
+        (compound_statement
+          (expression_statement
+            (call_expression
+              (identifier)
+              (argument_list
+                (identifier)))))
+        (identifier)
+        (parenthesized_expression
+          (comma_expression
+            (identifier)
+            (identifier))))))
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type))))
+    (compound_statement
+      (return_statement
+        (number_literal)))))
