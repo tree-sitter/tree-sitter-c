@@ -1433,11 +1433,14 @@ foo(PRI "hello");
             (string_content)))))))
 
 ================================================================================
-Nonnull Type Qualifier
+Clang Nullability Type Qualifiers
 ================================================================================
 
 void foo() {
   int *_Nonnull n;
+  int *_Nullable maybe_null;
+  int *_Null_unspecified unspecified;
+  int *_Nullable_result result;
 }
 
 ---
@@ -1449,6 +1452,21 @@ void foo() {
       (identifier)
       (parameter_list))
     (compound_statement
+      (declaration
+        (primitive_type)
+        (pointer_declarator
+          (type_qualifier)
+          (identifier)))
+      (declaration
+        (primitive_type)
+        (pointer_declarator
+          (type_qualifier)
+          (identifier)))
+      (declaration
+        (primitive_type)
+        (pointer_declarator
+          (type_qualifier)
+          (identifier)))
       (declaration
         (primitive_type)
         (pointer_declarator
