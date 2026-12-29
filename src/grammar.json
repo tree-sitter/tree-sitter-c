@@ -4681,6 +4681,18 @@
           "value": "_Nonnull"
         },
         {
+          "type": "STRING",
+          "value": "_Nullable"
+        },
+        {
+          "type": "STRING",
+          "value": "_Nullable_result"
+        },
+        {
+          "type": "STRING",
+          "value": "_Null_unspecified"
+        },
+        {
           "type": "SYMBOL",
           "name": "alignas_qualifier"
         }

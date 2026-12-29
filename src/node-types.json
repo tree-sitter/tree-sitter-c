@@ -4236,6 +4236,18 @@
     "named": false
   },
   {
+    "type": "_Null_unspecified",
+    "named": false
+  },
+  {
+    "type": "_Nullable",
+    "named": false
+  },
+  {
+    "type": "_Nullable_result",
+    "named": false
+  },
+  {
     "type": "__alignof",
     "named": false
   },

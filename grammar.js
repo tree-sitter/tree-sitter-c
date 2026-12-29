@@ -577,6 +577,9 @@ const cGrammar = grammar({
       '_Noreturn',
       'noreturn',
       '_Nonnull',
+      '_Nullable',
+      '_Nullable_result',
+      '_Null_unspecified',
       $.alignas_qualifier,
     ),
 
